@@ -175,6 +175,8 @@
 .home .finale .ph-badge { display: inline-block; margin-top: 0; opacity: .85; }
 .home .finale .macpip-badge { display: inline-block; line-height: 0; }
 .home .finale .macpip-badge img { height: 54px; width: auto; }
+.home .finale .mb-badge { display: inline-block; line-height: 0; }
+.home .finale .mb-badge img { height: 50px; width: auto; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
