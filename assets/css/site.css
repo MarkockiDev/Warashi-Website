@@ -428,6 +428,17 @@ code, kbd { font-family: var(--mono); font-size: .88em; background: color-mix(in
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .site-footer nav a { color: var(--sub); text-decoration: none; padding: 4px 0; touch-action: manipulation; }
 @media (hover: hover) and (pointer: fine) { .site-footer nav a:hover { color: var(--ink); } }
+/* My other projects: the same row as on the Moss website, like apps on a Home Screen. */
+.also { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 30px; margin: 40px 0 10px; }
+.also p { flex-basis: 100%; margin: 0; text-align: center; font-size: 14px; color: var(--sub); }
+.also a { width: 68px; font-size: 13px; line-height: 18px; text-align: center; white-space: nowrap; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.also img { display: block; width: 56px; height: 56px; margin: 0 auto 8px; border-radius: 22.5%; box-shadow: 0 0 0 .5px rgba(0,0,0,.14), 0 6px 14px -6px rgba(0,0,0,.4); transition: transform .28s cubic-bezier(.2,.9,.3,1.25), box-shadow .28s; }
+.also a.me img { border-radius: 50%; }
+@media (hover: hover) { .also a:hover img { transform: translateY(-4px) scale(1.06); box-shadow: 0 0 0 .5px rgba(0,0,0,.14), 0 14px 22px -8px rgba(0,0,0,.45); } }
+.also a:active img { transform: scale(.94); transition-duration: .08s; }
+@media (max-width: 480px) { .also { column-gap: 0; justify-content: space-between; } .also a { width: 20%; font-size: 12px; } .also img { width: 52px; height: 52px; } }
+@media (max-width: 350px) { .also a { font-size: 10px; } .also img { width: 42px; height: 42px; } }
+@media (prefers-reduced-motion: reduce) { .also img, .also a:is(:hover, :active) img { transition: none; transform: none; } }
 .site-footer .fine { margin-top: 28px; font-size: 13px; max-width: 60em; }
 
 /* ---------- motion ---------- */
