@@ -44,7 +44,7 @@ const HOLIDAY = {
     card.className = "celebrate";
     card.setAttribute("aria-label", eyebrow);
     card.innerHTML = '<div class="rosette" aria-hidden="true"><svg class="tails" viewBox="0 0 60 66">'
-      + '<path d="M22 0 L30 4 L19 66 L12 57 L4 63 Z" fill="#F4F1EC" stroke="rgba(0,0,0,.12)" stroke-width=".6"/>'
+      + '<path d="M22 0 L30 4 L19 66 L12 57 L4 63 Z" fill="#FFFFFF" stroke="rgba(0,0,0,.12)" stroke-width=".6"/>'
       + '<path d="M38 0 L30 4 L41 66 L48 57 L56 63 Z" fill="#C8102E" stroke="rgba(60,0,10,.3)" stroke-width=".6"/></svg>'
       + '<span class="kotylion"></span></div><p class="eyebrow"></p><h2></h2><p class="made"></p>'
       + '<a class="more" rel="noopener" target="_blank"><span></span><i aria-hidden="true">\u203a</i></a>';
@@ -312,7 +312,7 @@ document.querySelectorAll("a[data-download]").forEach((link) => {
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem("theme", theme); } catch {}
     // The browser's own chrome follows too.
-    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", theme === "dark" ? "#171614" : "#F3EEE4"));
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", theme === "dark" ? "#1C1C20" : "#F5F5F7"));
     show();
     window.posthog?.capture("theme_changed", { theme });
   });
