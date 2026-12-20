@@ -3,12 +3,12 @@
     <channel>
         <title>Warashi</title>
         <item>
-            <title>0.4.0</title>
-            <pubDate>Sun, 20 Dec 2026 20:02:26 +0100</pubDate>
-            <sparkle:version>151</sparkle:version>
-            <sparkle:shortVersionString>0.4.0</sparkle:shortVersionString>
+            <title>0.4.1</title>
+            <pubDate>Sun, 20 Dec 2026 20:24:22 +0100</pubDate>
+            <sparkle:version>153</sparkle:version>
+            <sparkle:shortVersionString>0.4.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/MarkockiAdam/warashi-releases/releases/download/v0.4.0/Warashi-0.4.0.dmg" length="20585279" type="application/octet-stream" sparkle:edSignature="AHX5Mo/ex8Nkq8yN1vO2x0OPFnrBRwNmtjdsihEBD5WnC453zZw4lJXr68NxRXDs/+XwcUV6TQtWgPyjQbkODg=="/>
+            <enclosure url="https://github.com/MarkockiAdam/warashi-releases/releases/download/v0.4.1/Warashi-0.4.1.dmg" length="20017049" type="application/octet-stream" sparkle:edSignature="zwubC7urH/WWPLCtK/cu2N7Qh/sNS0hzvsneogngVN7MkiBwJolROmIDR5TlyMa9DfIG/Qw0Dngc5Q25FdAIBA=="/>
         </item>
     </channel>
 </rss>
