@@ -32,15 +32,13 @@
 <meta name="twitter:description" content="Warashi 是守护你 Mac 的精灵：一个安静的菜单栏 App，专为 Apple silicon 打造。它留意你的 Mac，让电池保持年轻、磁盘保持清爽，出问题时告诉你，也提醒你休息。免费 Beta。">
 <meta name="twitter:image" content="https://warashi.app/assets/img/og.jpg">
 <meta name="twitter:image:alt" content="Warashi：守护你 Mac 的精灵。Warashi 窗口和菜单栏窗口旁的精灵图标。">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3EEE4">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171614">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F5F7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1C1C20">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="1024x1024" href="../assets/img/app-icon-1024.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/bricolage.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/instrument-sans.woff2">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/home.css">
 <script>
@@ -83,7 +81,8 @@ posthog.register({ surface: "website" });
 </header>
 <main id="main">
 
-<section class="b-hero">
+<section class="s-hero">
+  <div class="skyband" aria-hidden="true"></div>
   <div class="wrap">
     <a class="b-news reveal" href="../changelog/"><b>新</b><span>清理：可放心清理的内容，一次清走</span></a>
     <h1 class="reveal d1"><span class="b-spirit" role="img" aria-label="Warashi 的精灵"></span>守护你 Mac 的精灵。</h1>
@@ -92,46 +91,18 @@ posthog.register({ surface: "website" });
       <a class="btn" href="https://github.com/MarkockiAdam/warashi-releases/releases/latest/download/Warashi.dmg" data-download="hero">免费下载 Mac 版</a> <a class="btn quiet" href="#know">查看全部功能</a>
     </div>
     <p class="b-fine reveal d3">Apple silicon · macOS 26 或更高版本 · 免费 Beta · 无需账户</p>
-  </div>
 
-  <div class="wrap">
-    <div class="bento b-overview" id="glance">
-      <figure class="tile shot-tile span-7 rows-3 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/now-light.webp" alt="Warashi 的“现在”页面：没有需要你处理的事，CPU 和内存圆环，所有读数一目了然" width="2160" height="1572" fetchpriority="high"><img class="t-dark" src="../assets/img/app/now-dark.webp" alt="" width="2160" height="1572"></span>
-      </figure>
-      <div class="tile span-5 b-battery reveal d1">
-        <div class="b-ring" style="--v:80"><i>80%</i></div>
-        <div><p class="eyebrow">呵护 · 电池</p><p class="b-big">停在 80%。</p><p>比一直停在 100% 的电池，老化慢上好几年。</p></div>
-      </div>
-      <div class="tile span-5 reveal d1">
-        <p class="eyebrow">清洁 · 清理</p>
-        <p class="b-big">7.2 GB 可放心清理</p>
-        <div class="b-bar" aria-hidden="true"><span style="--w:38%;--c:var(--clay)"></span><span style="--w:22%;--c:var(--indigo)"></span><span style="--w:12%;--c:var(--ochre)"></span><span style="--w:28%;--c:var(--matcha)"></span></div>
-        <p class="b-legend"><span style="--c:var(--clay)">App 缓存</span><span style="--c:var(--indigo)">浏览器</span><span style="--c:var(--ochre)">日志</span><span style="--c:var(--matcha)">开发者</span></p>
-      </div>
-      <div class="tile span-3 tone-indigo reveal d2">
-        <p class="eyebrow">放松 · 休息</p><p class="b-big b-count">0:15</p><p>把目光从屏幕上移开。</p>
-      </div>
-      <div class="tile span-2 tone-matcha b-check reveal d2">
-        <p class="eyebrow">体检</p><p class="b-big">一切正常。</p>
-      </div>
-      <div class="tile span-4 reveal">
-        <p class="eyebrow">了解 · 警报</p>
-        <p class="b-app"><img src="../assets/img/app/icon-chrome.png" alt="" width="28" height="28">Google Chrome<em>9.8 GB</em></p>
-        <p>内存快不够了。退出它，或者由它去。</p>
-      </div>
-      <div class="tile span-4 reveal d1">
-        <p class="eyebrow">了解 · 历史记录</p>
-        <p class="b-big b-mid">14:02 为什么变慢了？</p>
-        <svg class="b-spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L25 46 L50 48 L75 30 L95 47 L120 44 L145 10 L165 42 L190 45 L215 34 L240 47 L270 38 L300 42 L300 60 L0 60 Z"/></svg>
-        <p>Xcode 占用了大部分处理器。</p>
-      </div>
-      <div class="tile span-4 tone-ink b-term reveal d2">
-        <p class="eyebrow">面向开发者</p>
-        <pre><b>$ warashi agents</b>
-Claude Code  <i>working</i> · 62% left
-Codex        <i>done</i> · my-app</pre>
-      </div>
+    <figure class="today reveal" id="glance">
+      <div class="today-head"><p class="today-title">今天</p><p class="today-sum" aria-hidden="true"></p></div>
+      <div class="today-strip"><canvas role="img" aria-label="今天"></canvas></div>
+      <div class="today-hours" aria-hidden="true"></div>
+      <figcaption>你的 Mac 的一天，画在这一天的天空上。悬停或拖动即可读出任意时刻。</figcaption>
+      <div class="today-words" hidden><p data-k="sum">峰值 {peak}%（{time}）· 现在 {now}%</p><p data-k="now">现在 {now}%</p><p data-k="read">{time} · CPU {value}%</p></div>
+    </figure>
+
+    <div class="desk-shot reveal">
+      <span class="themed window"><img class="t-light" src="../assets/img/app/now-light.webp" alt="Warashi 的“现在”页面：晴空万里。没有需要你处理的事，画在当天天空上的今天，所有读数一目了然" width="2160" height="1620" fetchpriority="high"><img class="t-dark" src="../assets/img/app/now-dark.webp" alt="" width="2160" height="1620"></span>
+      <span class="themed popover"><img class="t-light" src="../assets/img/app/popover-light.webp" alt="" loading="lazy"><img class="t-dark" src="../assets/img/app/popover-dark.webp" alt="" loading="lazy"></span>
     </div>
 
     <a class="b-instead reveal" href="#compare">
@@ -142,29 +113,30 @@ Codex        <i>done</i> · my-app</pre>
   </div>
 </section>
 
-<section class="b-part" id="know">
+<section class="part" id="know" style="--c:var(--indigo)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--ochre)">了解</p>
+    <header class="part-head">
+      <p class="b-chip reveal">了解</p>
       <h2 class="reveal d1">它对你的 Mac 了如指掌。</h2>
       <p class="lead reveal d2">菜单栏里一个精灵和一个数字，刘海旁两个，每五秒一次读数，保存一年。事情发生时，Warashi 早已知道原因。</p>
     </header>
-    <div class="bento">
-      <figure class="tile shot-tile span-8 rows-3 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/moment-light.webp" alt="历史记录：用平实的话解释某一时刻，并附上当时运行的 App" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/moment-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>任何时刻，都有说明。</b>点按一个峰值，Warashi 会告诉你当时发生了什么，以及背后是哪个 App。</figcaption>
+    <div class="split">
+      <figure class="shot reveal">
+        <span class="themed"><img class="t-light" src="../assets/img/app/moment-light.webp" alt="历史记录：用平实的话解释某一时刻，并附上当时运行的 App" width="2160" height="1620" loading="lazy"><img class="t-dark" src="../assets/img/app/moment-dark.webp" alt="" width="2160" height="1620" loading="lazy"></span>
       </figure>
-      <figure class="tile tone-black b-notch span-4 rows-2 reveal d1">
-        <img src="../assets/img/help/notch-open-clean.webp" alt="刘海展开成一个小小的实时仪表盘" width="1082" height="701" loading="lazy">
+      <ul class="group reveal d1">
+        <li><p><b>任何时刻，都有说明。</b>点按一个峰值，Warashi 会告诉你当时发生了什么，以及背后是哪个 App。</p></li>
+        <li><p><b>每个 App 的真实消耗。</b>把前台使用时间和耗电结合起来，按你使用的每小时计算。</p></li>
+        <li><p class="row-title">只说一次</p><p>失控的 App、内存不足、过热、磁盘快满了。</p><p>每个问题只提醒一次，附上依据和一件可做的事。</p></li>
+      </ul>
+    </div>
+    <div class="split flip">
+      <figure class="shot notch-shot reveal">
+        <img src="../assets/img/help/notch-open-clean.webp" alt="展开的刘海，显示快捷操作和你的读数" width="1031" height="502" loading="lazy">
         <figcaption><b>让刘海派上用场。</b>将指针移到上面，即可看到实时仪表盘；其他显示器上有一个小岛，作用相同。</figcaption>
       </figure>
-      <div class="tile span-4 reveal d2">
-        <p class="eyebrow">只说一次</p>
-        <p class="b-big b-mid">失控的 App、内存不足、过热、磁盘快满了。</p>
-        <p>每个问题只提醒一次，附上依据和一件可做的事。</p>
-      </div>
-      <div class="tile span-6 rows-2 b-log reveal">
-        <p class="eyebrow">飞行日志 · 昨天</p>
+      <div class="group log reveal d1">
+        <p class="group-title">飞行日志 · 昨天</p>
         <ul>
           <li><time>21:10</time>音乐让你的 Mac 保持唤醒达 55 分钟</li>
           <li><time>14:02</time>你的 Mac 慢了 6 分钟 <small>Xcode 占用了大部分处理器。</small></li>
@@ -172,129 +144,103 @@ Codex        <i>done</i> · my-app</pre>
           <li><time>02:41</time>已充到 100%，超过了你设的 80% 上限</li>
         </ul>
       </div>
-      <figure class="tile shot-tile span-6 rows-2 reveal d1">
-        <span class="themed"><img class="t-light" src="../assets/img/app/timecost-light.webp" alt="时间 × 消耗：每个 App 的前台时间和耗电" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/timecost-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>每个 App 的真实消耗。</b>把前台使用时间和耗电结合起来，按你使用的每小时计算。</figcaption>
-      </figure>
     </div>
   </div>
 </section>
 
-<section class="b-part" id="care">
+<section class="part" id="care" style="--c:var(--matcha)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--matcha)">呵护</p>
+    <header class="part-head">
+      <p class="b-chip reveal">呵护</p>
       <h2 class="reveal d1">它让你的 Mac 保持年轻。</h2>
       <p class="lead reveal d2">电池保持在 80% 能多用好几年。每周一次体检，在问题造成损失前发现它。到了该换新 Mac 的时候，Warashi 清楚地知道你需要什么。</p>
     </header>
-    <div class="bento">
-      <figure class="tile shot-tile span-7 rows-3 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/battery-light.webp" alt="电池：充电上限、数月来的健康度，以及是什么在耗电" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/battery-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>把充电上限做到位。</b>停在你选的电量，只在需要的那天充满，接通电源时也能放电。</figcaption>
+    <div class="split">
+      <figure class="shot reveal">
+        <span class="themed"><img class="t-light" src="../assets/img/app/battery-light.webp" alt="电池：充电上限、数月来的健康度，以及是什么在耗电" width="2160" height="1620" loading="lazy"><img class="t-dark" src="../assets/img/app/battery-dark.webp" alt="" width="2160" height="1620" loading="lazy"></span>
       </figure>
-      <div class="tile span-5 b-price reveal d1">
-        <p class="b-big b-huge">$249</p>
-        <p>在 Apple 更换一块已磨损的 MacBook Pro 电池的费用（保修期外）。电池长期停在 100% 且温度偏高，老化最快。</p>
-      </div>
-      <figure class="tile shot-tile span-5 rows-2 reveal d2">
-        <span class="themed"><img class="t-light" src="../assets/img/app/checkup-light.webp" alt="体检：一句话说明 Mac 的状态，涵盖电池、储存空间、内存、温度、安全和备份" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/checkup-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>我的 Mac 状态好吗？</b>根据一周的读数给出一句话，另有安全和备份情况。</figcaption>
-      </figure>
-      <figure class="tile shot-tile span-6 rows-2 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/flow-light.webp" alt="电力流向：从充电器和电池，经过 Mac，到芯片和设备" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/flow-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>电力流向。</b>看清每一瓦电从充电器流到芯片的去向。</figcaption>
-      </figure>
-      <div class="tile span-6 rows-2 tone-clay b-advisor reveal d1">
-        <p class="eyebrow">升级顾问</p>
-        <p class="b-big b-mid">我的下一台 Mac 需要 32 GB 吗？</p>
-        <p>在记录你 30 天的真实使用之后，Warashi 会告诉你下一台 Mac 需要多少内存和储存空间，以及更快的芯片是否有帮助。有证据，而不是结账时的猜测。</p>
-      </div>
+      <ul class="group reveal d1">
+        <li><p><b>把充电上限做到位。</b>停在你选的电量，只在需要的那天充满，接通电源时也能放电。</p></li>
+        <li class="figure-row"><p class="num">$249</p><p>在 Apple 更换一块已磨损的 MacBook Pro 电池的费用（保修期外）。电池长期停在 100% 且温度偏高，老化最快。</p></li>
+        <li><p><b>我的 Mac 状态好吗？</b>根据一周的读数给出一句话，另有安全和备份情况。</p></li>
+        <li><p><b>电力流向。</b>看清每一瓦电从充电器流到芯片的去向。</p></li>
+      </ul>
+    </div>
+    <div class="callout reveal">
+      <p class="group-title">升级顾问</p>
+      <p class="callout-big">我的下一台 Mac 需要 32 GB 吗？</p>
+      <p>在记录你 30 天的真实使用之后，Warashi 会告诉你下一台 Mac 需要多少内存和储存空间，以及更快的芯片是否有帮助。有证据，而不是结账时的猜测。</p>
     </div>
   </div>
 </section>
 
-<section class="b-part" id="clean">
+<section class="part" id="clean" style="--c:var(--disk)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--clay)">清洁</p>
+    <header class="part-head">
+      <p class="b-chip reveal">清洁</p>
       <h2 class="reveal d1">它让你的磁盘保持清爽。</h2>
       <p class="lead reveal d2">看看是什么占满了磁盘，一次清走会自己恢复的内容，并连同 App 留下的一切一起移除。所有内容都会移到废纸篓，所以不会因误操作而丢失任何东西。</p>
     </header>
-    <div class="bento">
-      <div class="tile span-5 rows-3 b-groups reveal">
-        <p class="eyebrow">清理</p>
-        <p class="b-big b-mid">所有可能清走的内容，按需要多小心来分类。</p>
-        <ol>
-          <li style="--c:var(--matcha)"><b>可放心清理</b><span>App 和浏览器缓存、日志、Xcode 的构建数据。它们会自己重新生成。</span><em>7.2 GB</em></li>
-          <li style="--c:var(--ochre)"><b>先看一下</b><span>旧的安装器、下载内容的第二份副本、邮件的附件副本。</span><em>1.4 GB</em></li>
-          <li style="--c:var(--beni)"><b>谨慎处理</b><span>iPhone 和 iPad 的备份，它们可能是唯一的副本。</span><em>38 GB</em></li>
-        </ol>
-      </div>
-      <figure class="tile shot-tile span-7 rows-3 reveal d1">
-        <span class="themed"><img class="t-light" src="../assets/img/app/storage-light.webp" alt="储存空间：整个磁盘的圆环，可以层层进入" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/storage-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
+    <div class="split">
+      <figure class="shot reveal">
+        <span class="themed"><img class="t-light" src="../assets/img/app/storage-light.webp" alt="储存空间：整个磁盘的圆环，可以层层进入" width="2160" height="1620" loading="lazy"><img class="t-dark" src="../assets/img/app/storage-dark.webp" alt="" width="2160" height="1620" loading="lazy"></span>
         <figcaption><b>整个磁盘，一个圆环。</b>可以进入任意文件夹。大文件、旧的下载内容和本地 AI 模型各有自己的列表。</figcaption>
       </figure>
-      <div class="tile span-4 reveal">
-        <p class="eyebrow">卸载器</p>
-        <p class="b-big b-mid">把 App 彻底移除。</p>
-        <p>每个 App 及其留在你资源库里的内容，最久没打开的排在前面。还有多年前已移除的 App 留下的残留。</p>
-      </div>
-      <div class="tile span-4 reveal d1">
-        <p class="eyebrow">绝不碰你的文件</p>
-        <p class="b-big b-mid">只有名称、大小和日期。</p>
-        <p>Warashi 从不打开任何文档。完全磁盘访问权限是可选的。</p>
-      </div>
-      <div class="tile span-4 tone-matcha reveal d2">
-        <p class="eyebrow">废纸篓</p>
-        <p class="b-big b-mid">已清倒。释放了 4.8 GB。</p>
-        <p>废纸篓变大时提醒你，清倒时告诉你真实的数字。</p>
+      <div class="group levels reveal d1">
+        <p class="group-title">清理</p>
+        <p class="group-lead">所有可能清走的内容，按需要多小心来分类。</p>
+        <ol>
+          <li style="--dot:var(--matcha)"><b>可放心清理</b><span>App 和浏览器缓存、日志、Xcode 的构建数据。它们会自己重新生成。</span><em>7.2 GB</em></li>
+          <li style="--dot:var(--ochre)"><b>先看一下</b><span>旧的安装器、下载内容的第二份副本、邮件的附件副本。</span><em>1.4 GB</em></li>
+          <li style="--dot:var(--beni)"><b>谨慎处理</b><span>iPhone 和 iPad 的备份，它们可能是唯一的副本。</span><em>38 GB</em></li>
+        </ol>
       </div>
     </div>
+    <ul class="group trio reveal">
+      <li><p class="row-title">卸载器</p><p class="row-lead">把 App 彻底移除。</p><p>每个 App 及其留在你资源库里的内容，最久没打开的排在前面。还有多年前已移除的 App 留下的残留。</p></li>
+      <li><p class="row-title">绝不碰你的文件</p><p class="row-lead">只有名称、大小和日期。</p><p>Warashi 从不打开任何文档。完全磁盘访问权限是可选的。</p></li>
+      <li><p class="row-title">废纸篓</p><p class="row-lead">已清倒。释放了 4.8 GB。</p><p>废纸篓变大时提醒你，清倒时告诉你真实的数字。</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="b-part" id="rest">
+<section class="part" id="rest" style="--c:var(--violet)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--indigo)">放松</p>
+    <header class="part-head">
+      <p class="b-chip reveal">放松</p>
       <h2 class="reveal d1">它也照看着你。</h2>
       <p class="lead reveal d2">为你的眼睛和后背安排温和的休息，需要专注时让屏幕安静下来，也让 Mac 在工作需要的时间内一直保持唤醒。</p>
     </header>
-    <div class="bento">
-      <figure class="tile shot-tile span-8 rows-3 reveal">
+    <div class="split">
+      <figure class="shot reveal">
         <span class="themed"><img class="t-light" src="../assets/img/app/break-light.webp" alt="休息：屏幕模糊，提醒你看向远处" width="2160" height="1400" loading="lazy"><img class="t-dark" src="../assets/img/app/break-dark.webp" alt="" width="2160" height="1400" loading="lazy"></span>
-        <figcaption><b>看向远处，坐直身体，再继续。</b>20-20-20、番茄工作法，或你自己的节奏。休息会避开通话、你的工作时间和专注模式。</figcaption>
       </figure>
-      <div class="tile span-4 tone-indigo reveal d1">
-        <p class="eyebrow">保持唤醒</p>
-        <p class="b-big b-mid">一小时，或直到工作完成，也可以合上盖子。</p>
-        <p>适合下载、构建或演示时。</p>
-      </div>
-      <div class="tile span-4 reveal d2">
-        <p class="eyebrow">小细节</p>
-        <ul class="b-list"><li>网络和磁盘速度</li><li>Wi‑Fi 质量</li><li>清洁时的黑屏</li><li>隐藏桌面图标</li><li>麦克风静音</li><li>全部推出</li></ul>
-      </div>
-      <figure class="tile shot-tile span-12 rows-3 b-wide reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/softfocus-light.webp" alt="背景模糊：你正在使用的窗口保持清晰，其余柔和地模糊" width="2160" height="1400" loading="lazy"><img class="t-dark" src="../assets/img/app/softfocus-dark.webp" alt="" width="2160" height="1400" loading="lazy"></span>
-        <figcaption><b>背景模糊。</b>除了你正在使用的窗口，其余内容都柔和地模糊。在任何 App 中按 ⌃⌥⌘F 即可。模糊由 macOS 完成：Warashi 从不查看你的屏幕。</figcaption>
-      </figure>
+      <ul class="group reveal d1">
+        <li><p><b>看向远处，坐直身体，再继续。</b>20-20-20、番茄工作法，或你自己的节奏。休息会避开通话、你的工作时间和专注模式。</p></li>
+        <li><p class="row-title">保持唤醒</p><p>一小时，或直到工作完成，也可以合上盖子。</p><p>适合下载、构建或演示时。</p></li>
+        <li><p class="row-title">小细节</p><ul class="b-list"><li>网络和磁盘速度</li><li>Wi‑Fi 质量</li><li>清洁时的黑屏</li><li>隐藏桌面图标</li><li>麦克风静音</li><li>全部推出</li></ul></li>
+      </ul>
     </div>
+    <figure class="shot wide reveal">
+      <span class="themed"><img class="t-light" src="../assets/img/app/softfocus-light.webp" alt="背景模糊：你正在使用的窗口保持清晰，其余柔和地模糊" width="2160" height="1400" loading="lazy"><img class="t-dark" src="../assets/img/app/softfocus-dark.webp" alt="" width="2160" height="1400" loading="lazy"></span>
+      <figcaption><b>背景模糊。</b>除了你正在使用的窗口，其余内容都柔和地模糊。在任何 App 中按 ⌃⌥⌘F 即可。模糊由 macOS 完成：Warashi 从不查看你的屏幕。</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="b-part b-dev" id="developers">
+<section class="part" id="developers" style="--c:var(--ink)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--ink)">面向开发者</p>
+    <header class="part-head">
+      <p class="b-chip reveal">面向开发者</p>
       <h2 class="reveal d1">那个端口上运行的是什么？那个智能体消耗了多少？</h2>
       <p class="lead reveal d2">Claude Code、Codex 和 Cursor：各自在做什么、你的额度还剩多少，需要你时会在刘海里提醒。按项目查看开发服务器，还有 Docker、载入内存的本地 AI 模型，以及你的工具留下的数 GB 空间。</p>
     </header>
-    <div class="bento">
-      <figure class="tile shot-tile span-7 rows-3 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/developer-light.webp" alt="开发者：编程智能体、端口、Docker 和本地 AI 模型" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/developer-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
+    <div class="split">
+      <figure class="shot reveal">
+        <span class="themed"><img class="t-light" src="../assets/img/app/developer-light.webp" alt="开发者：编程智能体、端口、Docker 和本地 AI 模型" width="2160" height="1620" loading="lazy"><img class="t-dark" src="../assets/img/app/developer-dark.webp" alt="" width="2160" height="1620" loading="lazy"></span>
       </figure>
-      <div class="tile span-5 rows-3 tone-ink b-term reveal d1">
-        <p class="eyebrow">warashi 命令</p>
+      <div class="group term reveal d1">
+        <p class="group-title">warashi 命令</p>
         <pre><b>$ warashi explain 14:30</b>
 Memory ran short
 Swap rose from 1.2 GB to 8.6 GB.
@@ -340,16 +286,16 @@ Safari   CPU 26m 22s   <i>6.1 GB</i></pre>
   </div>
 </section>
 
-<section class="chapter b-light-weight" id="weight">
+<section class="chapter" id="weight">
   <div class="wrap">
-    <div class="bento">
-      <div class="tile span-4 reveal"><p class="b-big b-huge"><span data-count="0.2">0.2</span><small>%</small></p><p>单核占用，后台运行时。屏幕休眠时完全不占用。</p></div>
-      <div class="tile span-4 reveal d1"><p class="b-big b-huge"><span data-count="60">60</span><small>MB</small></p><p>内存，通常是窗口关闭时的占用。原生 Swift，专为 Apple silicon 打造。</p></div>
-      <div class="tile span-4 reveal d2"><p class="b-big b-huge">0<small> 个账户</small></p><p>下载，打开，就好。你的历史记录永远不会离开你的 Mac。</p></div>
-      <div class="tile span-12 b-private reveal">
-        <p class="eyebrow">天生注重隐私</p>
-        <ul><li>无需账户，没有云端，不收集关于你的 App 或文件的遥测数据。</li><li>不录屏，不记录按键，不读文件内容，永远如此。</li><li>仅有匿名的使用统计，已在欢迎导览中说明。<a href="docs/privacy-and-data/">具体发送了什么</a></li></ul>
-      </div>
+    <div class="stats reveal">
+      <div><p class="num"><span data-count="0.2">0.2</span><small>%</small></p><p>单核占用，后台运行时。屏幕休眠时完全不占用。</p></div>
+      <div><p class="num"><span data-count="60">60</span><small>MB</small></p><p>内存，通常是窗口关闭时的占用。原生 Swift，专为 Apple silicon 打造。</p></div>
+      <div><p class="num">0<small> 个账户</small></p><p>下载，打开，就好。你的历史记录永远不会离开你的 Mac。</p></div>
+    </div>
+    <div class="group private reveal">
+      <p class="group-title">天生注重隐私</p>
+      <ul><li>无需账户，没有云端，不收集关于你的 App 或文件的遥测数据。</li><li>不录屏，不记录按键，不读文件内容，永远如此。</li><li>仅有匿名的使用统计，已在欢迎导览中说明。<a href="docs/privacy-and-data/">具体发送了什么</a></li></ul>
     </div>
   </div>
 </section>
@@ -369,13 +315,13 @@ Safari   CPU 26m 22s   <i>6.1 GB</i></pre>
 <section class="chapter" id="faq">
   <div class="wrap">
     <div class="head"><h2 class="reveal">好问题。</h2></div>
-    <div class="bento b-faq">
-      <div class="tile span-6 reveal"><h3>什么是 warashi？</h3><p>在日本民间传说中，座敷童子是一种小小的守护家宅的精灵。据说它住过的人家会兴旺。我们的这位住在你的菜单栏里，照看你的 Mac。</p></div>
-      <div class="tile span-6 reveal d1"><h3>它能在哪些 Mac 上运行？</h3><p>搭载 Apple 芯片（M1 及更新）并运行 macOS 26 或更高版本的 Mac。</p></div>
-      <div class="tile span-6 reveal"><h3>它免费吗？</h3><p>Beta 测试期间免费。Warashi 1.0 将是一次性购买，无需订阅。你的历史记录和设置会保留。</p></div>
-      <div class="tile span-6 reveal d1"><h3>我可以继续用 AlDente 或 CleanMyMac 吗？</h3><p>可以，不过两个充电管理工具会争抢上限，所以只留一个。Warashi 发现另一个在运行时会告诉你。</p></div>
-      <div class="tile span-6 reveal"><h3>它会拖慢我的 Mac 吗？</h3><p>不会。后台约占单个核心的 0.2%，内存 60 MB，已在设置中实测并显示。</p></div>
-      <div class="tile span-6 reveal d1"><h3>它与活动监视器有何不同？</h3><p>“活动监视器”显示的是这一秒。Warashi 会记住你不在时发生的事，在重要时告诉你，并照看电池、磁盘和你。</p></div>
+    <div class="group faq reveal">
+      <div><h3>什么是 warashi？</h3><p>在日本民间传说中，座敷童子是一种小小的守护家宅的精灵。据说它住过的人家会兴旺。我们的这位住在你的菜单栏里，照看你的 Mac。</p></div>
+      <div><h3>它能在哪些 Mac 上运行？</h3><p>搭载 Apple 芯片（M1 及更新）并运行 macOS 26 或更高版本的 Mac。</p></div>
+      <div><h3>它免费吗？</h3><p>Beta 测试期间免费。Warashi 1.0 将是一次性购买，无需订阅。你的历史记录和设置会保留。</p></div>
+      <div><h3>我可以继续用 AlDente 或 CleanMyMac 吗？</h3><p>可以，不过两个充电管理工具会争抢上限，所以只留一个。Warashi 发现另一个在运行时会告诉你。</p></div>
+      <div><h3>它会拖慢我的 Mac 吗？</h3><p>不会。后台约占单个核心的 0.2%，内存 60 MB，已在设置中实测并显示。</p></div>
+      <div><h3>它与活动监视器有何不同？</h3><p>“活动监视器”显示的是这一秒。Warashi 会记住你不在时发生的事，在重要时告诉你，并照看电池、磁盘和你。</p></div>
     </div>
     <p class="reveal" style="margin-top:22px"><a class="link-arrow" href="faq/">全部问题</a></p>
   </div>
@@ -399,7 +345,7 @@ Safari   CPU 26m 22s   <i>6.1 GB</i></pre>
 
 <section class="finale lacquer">
   <div class="wrap">
-    <img class="icon reveal" src="../assets/img/app-icon.png" alt="" width="120" height="120">
+    <img class="icon reveal" src="../assets/img/spirit-asleep.svg" alt="" width="120" height="120">
     <h2 class="reveal d1">让一个安静的精灵<br>照看你的 Mac。</h2>
     <p class="lead reveal d2">Warashi 处于 Beta 期间免费。一个小小的下载，无需账户，从今晚起，你的 Mac 就有了照看它的伙伴。</p>
     <div class="ctas reveal d3">

@@ -32,15 +32,13 @@
 <meta name="twitter:description" content="Warashi est l’esprit qui veille sur votre Mac : une app discrète de la barre des menus pour Apple silicon qui le surveille, garde sa batterie jeune et son disque dégagé, vous prévient quand quelque chose cloche, et vous rappelle de vous reposer. Bêta gratuite.">
 <meta name="twitter:image" content="https://warashi.app/assets/img/og.jpg">
 <meta name="twitter:image:alt" content="Warashi : l’esprit qui veille sur votre Mac. L’icône de l’esprit à côté de la fenêtre Warashi et de la fenêtre de la barre des menus.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3EEE4">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171614">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F5F7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1C1C20">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="1024x1024" href="../assets/img/app-icon-1024.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/bricolage.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/instrument-sans.woff2">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/home.css">
 <script>
@@ -83,7 +81,8 @@ posthog.register({ surface: "website" });
 </header>
 <main id="main">
 
-<section class="b-hero">
+<section class="s-hero">
+  <div class="skyband" aria-hidden="true"></div>
   <div class="wrap">
     <a class="b-news reveal" href="../changelog/"><b>Nouveau</b><span>Nettoyer : ce qui part sans risque, en une fois</span></a>
     <h1 class="reveal d1">L’esprit<span class="b-spirit" role="img" aria-label="L’esprit de Warashi"></span> qui veille sur votre Mac.</h1>
@@ -92,46 +91,18 @@ posthog.register({ surface: "website" });
       <a class="btn" href="https://github.com/MarkockiAdam/warashi-releases/releases/latest/download/Warashi.dmg" data-download="hero">Télécharger gratuitement pour Mac</a> <a class="btn quiet" href="#know">Tout ce qu’elle fait</a>
     </div>
     <p class="b-fine reveal d3">Apple silicon · macOS 26 ou version ultérieure · Bêta gratuite · Aucun compte</p>
-  </div>
 
-  <div class="wrap">
-    <div class="bento b-overview" id="glance">
-      <figure class="tile shot-tile span-7 rows-3 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/now-light.webp" alt="La page Maintenant de Warashi : rien ne vous réclame, anneaux du CPU et de la mémoire, et chaque mesure d’un coup d’œil" width="2160" height="1572" fetchpriority="high"><img class="t-dark" src="../assets/img/app/now-dark.webp" alt="" width="2160" height="1572"></span>
-      </figure>
-      <div class="tile span-5 b-battery reveal d1">
-        <div class="b-ring" style="--v:80"><i>80%</i></div>
-        <div><p class="eyebrow">Soigner · Batterie</p><p class="b-big">Maintenue à 80 %.</p><p>Vieillit des années plus lentement qu’une batterie qui reste à 100 %.</p></div>
-      </div>
-      <div class="tile span-5 reveal d1">
-        <p class="eyebrow">Nettoyer</p>
-        <p class="b-big">7,2 Go sans risque</p>
-        <div class="b-bar" aria-hidden="true"><span style="--w:38%;--c:var(--clay)"></span><span style="--w:22%;--c:var(--indigo)"></span><span style="--w:12%;--c:var(--ochre)"></span><span style="--w:28%;--c:var(--matcha)"></span></div>
-        <p class="b-legend"><span style="--c:var(--clay)">Caches des apps</span><span style="--c:var(--indigo)">Navigateurs</span><span style="--c:var(--ochre)">Journaux</span><span style="--c:var(--matcha)">Développeur</span></p>
-      </div>
-      <div class="tile span-3 tone-indigo reveal d2">
-        <p class="eyebrow">Se reposer · Pauses</p><p class="b-big b-count">0:15</p><p>Regardez loin de l’écran.</p>
-      </div>
-      <div class="tile span-2 tone-matcha b-check reveal d2">
-        <p class="eyebrow">Bilan</p><p class="b-big">Tout va bien.</p>
-      </div>
-      <div class="tile span-4 reveal">
-        <p class="eyebrow">Connaître · Alertes</p>
-        <p class="b-app"><img src="../assets/img/app/icon-chrome.png" alt="" width="28" height="28">Google Chrome<em>9,8 Go</em></p>
-        <p>La mémoire manque. Quittez l’app, ou laissez faire.</p>
-      </div>
-      <div class="tile span-4 reveal d1">
-        <p class="eyebrow">Connaître · Historique</p>
-        <p class="b-big b-mid">Pourquoi était-il lent à 14:02 ?</p>
-        <svg class="b-spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L25 46 L50 48 L75 30 L95 47 L120 44 L145 10 L165 42 L190 45 L215 34 L240 47 L270 38 L300 42 L300 60 L0 60 Z"/></svg>
-        <p>Xcode utilisait presque tout le processeur.</p>
-      </div>
-      <div class="tile span-4 tone-ink b-term reveal d2">
-        <p class="eyebrow">Pour les développeurs</p>
-        <pre><b>$ warashi agents</b>
-Claude Code  <i>working</i> · 62% left
-Codex        <i>done</i> · my-app</pre>
-      </div>
+    <figure class="today reveal" id="glance">
+      <div class="today-head"><p class="today-title">Aujourd’hui</p><p class="today-sum" aria-hidden="true"></p></div>
+      <div class="today-strip"><canvas role="img" aria-label="Aujourd’hui"></canvas></div>
+      <div class="today-hours" aria-hidden="true"></div>
+      <figcaption>La journée de votre Mac, dessinée sur le ciel du jour. Survolez ou faites glisser pour lire n’importe quel moment.</figcaption>
+      <div class="today-words" hidden><p data-k="sum">Pic de {peak} % à {time} · maintenant {now} %</p><p data-k="now">{now} % maintenant</p><p data-k="read">{time} · CPU {value} %</p></div>
+    </figure>
+
+    <div class="desk-shot reveal">
+      <span class="themed window"><img class="t-light" src="../assets/img/app/now-light.webp" alt="La page Maintenant de Warashi : Ciel dégagé. Rien à signaler, la journée sur le ciel du jour, et chaque mesure d’un coup d’œil" width="2160" height="1620" fetchpriority="high"><img class="t-dark" src="../assets/img/app/now-dark.webp" alt="" width="2160" height="1620"></span>
+      <span class="themed popover"><img class="t-light" src="../assets/img/app/popover-light.webp" alt="" loading="lazy"><img class="t-dark" src="../assets/img/app/popover-dark.webp" alt="" loading="lazy"></span>
     </div>
 
     <a class="b-instead reveal" href="#compare">
@@ -142,29 +113,30 @@ Codex        <i>done</i> · my-app</pre>
   </div>
 </section>
 
-<section class="b-part" id="know">
+<section class="part" id="know" style="--c:var(--indigo)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--ochre)">Connaître</p>
+    <header class="part-head">
+      <p class="b-chip reveal">Connaître</p>
       <h2 class="reveal d1">Il connaît votre Mac par cœur.</h2>
       <p class="lead reveal d2">Un esprit et un chiffre dans la barre des menus, deux près de l’encoche, et une mesure toutes les cinq secondes, gardée un an. Quand quelque chose arrive, Warashi sait déjà pourquoi.</p>
     </header>
-    <div class="bento">
-      <figure class="tile shot-tile span-8 rows-3 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/moment-light.webp" alt="Historique : un moment expliqué en mots simples, avec les apps qui tournaient" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/moment-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>Chaque instant, expliqué.</b> Cliquez sur un pic et Warashi vous dit ce qui se passait, avec l’app en cause.</figcaption>
+    <div class="split">
+      <figure class="shot reveal">
+        <span class="themed"><img class="t-light" src="../assets/img/app/moment-light.webp" alt="Historique : un moment expliqué en mots simples, avec les apps qui tournaient" width="2160" height="1620" loading="lazy"><img class="t-dark" src="../assets/img/app/moment-dark.webp" alt="" width="2160" height="1620" loading="lazy"></span>
       </figure>
-      <figure class="tile tone-black b-notch span-4 rows-2 reveal d1">
-        <img src="../assets/img/help/notch-open-clean.webp" alt="L’encoche ouverte en un petit tableau de bord en direct" width="1082" height="701" loading="lazy">
+      <ul class="group reveal d1">
+        <li><p><b>Chaque instant, expliqué.</b> Cliquez sur un pic et Warashi vous dit ce qui se passait, avec l’app en cause.</p></li>
+        <li><p><b>Ce que coûte vraiment chaque app.</b> Le temps passé devant, associé à l’énergie, pour chaque heure d’utilisation.</p></li>
+        <li><p class="row-title">Dit une seule fois</p><p>Une app qui s’emballe, la mémoire qui manque, la chaleur, un disque qui se remplit.</p><p>Une fois par problème, avec les preuves et une chose à faire.</p></li>
+      </ul>
+    </div>
+    <div class="split flip">
+      <figure class="shot notch-shot reveal">
+        <img src="../assets/img/help/notch-open-clean.webp" alt="L’encoche ouverte, avec les actions rapides et vos relevés" width="1031" height="502" loading="lazy">
         <figcaption><b>L’encoche, enfin utile.</b> Survolez-la pour un tableau de bord en direct ; sur les autres écrans, un petit îlot fait de même.</figcaption>
       </figure>
-      <div class="tile span-4 reveal d2">
-        <p class="eyebrow">Dit une seule fois</p>
-        <p class="b-big b-mid">Une app qui s’emballe, la mémoire qui manque, la chaleur, un disque qui se remplit.</p>
-        <p>Une fois par problème, avec les preuves et une chose à faire.</p>
-      </div>
-      <div class="tile span-6 rows-2 b-log reveal">
-        <p class="eyebrow">Journal de bord · hier</p>
+      <div class="group log reveal d1">
+        <p class="group-title">Journal de bord · hier</p>
         <ul>
           <li><time>21:10</time>La musique a gardé votre Mac éveillé pendant 55 min</li>
           <li><time>14:02</time>Votre Mac a été lent pendant 6 min <small>Xcode utilisait presque tout le processeur.</small></li>
@@ -172,129 +144,103 @@ Codex        <i>done</i> · my-app</pre>
           <li><time>02:41</time>Chargé à 100 %, au-delà de votre limite de 80 %</li>
         </ul>
       </div>
-      <figure class="tile shot-tile span-6 rows-2 reveal d1">
-        <span class="themed"><img class="t-light" src="../assets/img/app/timecost-light.webp" alt="Temps × Coût : temps passé devant et énergie pour chaque app" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/timecost-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>Ce que coûte vraiment chaque app.</b> Le temps passé devant, associé à l’énergie, pour chaque heure d’utilisation.</figcaption>
-      </figure>
     </div>
   </div>
 </section>
 
-<section class="b-part" id="care">
+<section class="part" id="care" style="--c:var(--matcha)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--matcha)">Soigner</p>
+    <header class="part-head">
+      <p class="b-chip reveal">Soigner</p>
       <h2 class="reveal d1">Il garde votre Mac jeune.</h2>
       <p class="lead reveal d2">Une batterie maintenue à 80 % dure des années de plus. Un Bilan chaque semaine repère les ennuis avant qu’ils ne coûtent cher. Et quand vient l’heure d’un nouveau Mac, Warashi sait exactement ce qu’il vous faut.</p>
     </header>
-    <div class="bento">
-      <figure class="tile shot-tile span-7 rows-3 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/battery-light.webp" alt="Batterie : la limite de charge, la santé au fil des mois et ce qui l’a vidée" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/battery-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>Une vraie limite de charge.</b> Arrêtez-vous au niveau choisi, chargez à fond le jour où il le faut, déchargez sur secteur.</figcaption>
+    <div class="split">
+      <figure class="shot reveal">
+        <span class="themed"><img class="t-light" src="../assets/img/app/battery-light.webp" alt="Batterie : la limite de charge, la santé au fil des mois et ce qui l’a vidée" width="2160" height="1620" loading="lazy"><img class="t-dark" src="../assets/img/app/battery-dark.webp" alt="" width="2160" height="1620" loading="lazy"></span>
       </figure>
-      <div class="tile span-5 b-price reveal d1">
-        <p class="b-big b-huge">$249</p>
-        <p>ce que coûte chez Apple la batterie d’un MacBook Pro usé, hors garantie. Une batterie qui reste à 100 % et au chaud s’use le plus vite.</p>
-      </div>
-      <figure class="tile shot-tile span-5 rows-2 reveal d2">
-        <span class="themed"><img class="t-light" src="../assets/img/app/checkup-light.webp" alt="Bilan : une ligne sur l’état du Mac, avec batterie, stockage, mémoire, chaleur, sécurité et sauvegarde" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/checkup-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>Mon Mac est-il en bonne forme ?</b> Une ligne tirée d’une semaine de mesures, plus la sécurité et la sauvegarde.</figcaption>
-      </figure>
-      <figure class="tile shot-tile span-6 rows-2 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/flow-light.webp" alt="Flux d’énergie : du chargeur et de la batterie, à travers le Mac, jusqu’à la puce et aux appareils" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/flow-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
-        <figcaption><b>Flux d’énergie.</b> Voyez où va chaque watt, du chargeur à la puce.</figcaption>
-      </figure>
-      <div class="tile span-6 rows-2 tone-clay b-advisor reveal d1">
-        <p class="eyebrow">Conseiller d’achat</p>
-        <p class="b-big b-mid">Mon prochain Mac a-t-il besoin de 32 Go ?</p>
-        <p>Après 30 jours de votre usage réel, Warashi vous dit de combien de mémoire et de stockage votre prochain Mac a besoin, et si une puce plus rapide servirait. Avec les preuves, pas au hasard devant la caisse.</p>
-      </div>
+      <ul class="group reveal d1">
+        <li><p><b>Une vraie limite de charge.</b> Arrêtez-vous au niveau choisi, chargez à fond le jour où il le faut, déchargez sur secteur.</p></li>
+        <li class="figure-row"><p class="num">$249</p><p>ce que coûte chez Apple la batterie d’un MacBook Pro usé, hors garantie. Une batterie qui reste à 100 % et au chaud s’use le plus vite.</p></li>
+        <li><p><b>Mon Mac est-il en bonne forme ?</b> Une ligne tirée d’une semaine de mesures, plus la sécurité et la sauvegarde.</p></li>
+        <li><p><b>Flux d’énergie.</b> Voyez où va chaque watt, du chargeur à la puce.</p></li>
+      </ul>
+    </div>
+    <div class="callout reveal">
+      <p class="group-title">Conseiller d’achat</p>
+      <p class="callout-big">Mon prochain Mac a-t-il besoin de 32 Go ?</p>
+      <p>Après 30 jours de votre usage réel, Warashi vous dit de combien de mémoire et de stockage votre prochain Mac a besoin, et si une puce plus rapide servirait. Avec les preuves, pas au hasard devant la caisse.</p>
     </div>
   </div>
 </section>
 
-<section class="b-part" id="clean">
+<section class="part" id="clean" style="--c:var(--disk)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--clay)">Nettoyer</p>
+    <header class="part-head">
+      <p class="b-chip reveal">Nettoyer</p>
       <h2 class="reveal d1">Il garde votre disque dégagé.</h2>
       <p class="lead reveal d2">Voyez ce qui remplit le disque, effacez d’un coup ce qui revient de lui-même, et supprimez les apps avec tout ce qu’elles ont laissé. Tout part dans la corbeille : rien ne se perd par erreur.</p>
     </header>
-    <div class="bento">
-      <div class="tile span-5 rows-3 b-groups reveal">
-        <p class="eyebrow">Nettoyer</p>
-        <p class="b-big b-mid">Tout ce qui pourrait partir, selon le soin à y mettre.</p>
-        <ol>
-          <li style="--c:var(--matcha)"><b>Sans risque</b><span>Caches des apps et des navigateurs, journaux, données de compilation de Xcode. Ils reviennent d’eux-mêmes.</span><em>7,2 Go</em></li>
-          <li style="--c:var(--ochre)"><b>À vérifier d’abord</b><span>Anciens installeurs, doubles de téléchargements, copies des pièces jointes de Mail.</span><em>1,4 Go</em></li>
-          <li style="--c:var(--beni)"><b>À manier avec soin</b><span>Les sauvegardes d’iPhone et d’iPad, qui sont peut-être la seule copie.</span><em>38 Go</em></li>
-        </ol>
-      </div>
-      <figure class="tile shot-tile span-7 rows-3 reveal d1">
-        <span class="themed"><img class="t-light" src="../assets/img/app/storage-light.webp" alt="Stockage : un anneau de tout le disque, dans lequel vous pouvez entrer" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/storage-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
+    <div class="split">
+      <figure class="shot reveal">
+        <span class="themed"><img class="t-light" src="../assets/img/app/storage-light.webp" alt="Stockage : un anneau de tout le disque, dans lequel vous pouvez entrer" width="2160" height="1620" loading="lazy"><img class="t-dark" src="../assets/img/app/storage-dark.webp" alt="" width="2160" height="1620" loading="lazy"></span>
         <figcaption><b>Tout votre disque, dans un seul anneau.</b> Entrez dans n’importe quel dossier. Gros fichiers, vieux Téléchargements et modèles d’IA locaux ont chacun leur liste.</figcaption>
       </figure>
-      <div class="tile span-4 reveal">
-        <p class="eyebrow">Désinstalleur</p>
-        <p class="b-big b-mid">Supprimez les apps pour de bon.</p>
-        <p>Chaque app avec ce qu’elle a laissé dans votre Bibliothèque, celles que vous n’avez pas ouvertes depuis des mois en premier. Plus les restes d’apps supprimées il y a des années.</p>
-      </div>
-      <div class="tile span-4 reveal d1">
-        <p class="eyebrow">Jamais vos fichiers</p>
-        <p class="b-big b-mid">Seulement les noms, les tailles et les dates.</p>
-        <p>Warashi n’ouvre jamais un document. L’Accès complet au disque est facultatif.</p>
-      </div>
-      <div class="tile span-4 tone-matcha reveal d2">
-        <p class="eyebrow">Corbeille</p>
-        <p class="b-big b-mid">Vidée. 4,8 Go récupérés.</p>
-        <p>Un petit signe quand la corbeille grossit, et le vrai chiffre quand vous la videz.</p>
+      <div class="group levels reveal d1">
+        <p class="group-title">Nettoyer</p>
+        <p class="group-lead">Tout ce qui pourrait partir, selon le soin à y mettre.</p>
+        <ol>
+          <li style="--dot:var(--matcha)"><b>Sans risque</b><span>Caches des apps et des navigateurs, journaux, données de compilation de Xcode. Ils reviennent d’eux-mêmes.</span><em>7,2 Go</em></li>
+          <li style="--dot:var(--ochre)"><b>À vérifier d’abord</b><span>Anciens installeurs, doubles de téléchargements, copies des pièces jointes de Mail.</span><em>1,4 Go</em></li>
+          <li style="--dot:var(--beni)"><b>À manier avec soin</b><span>Les sauvegardes d’iPhone et d’iPad, qui sont peut-être la seule copie.</span><em>38 Go</em></li>
+        </ol>
       </div>
     </div>
+    <ul class="group trio reveal">
+      <li><p class="row-title">Désinstalleur</p><p class="row-lead">Supprimez les apps pour de bon.</p><p>Chaque app avec ce qu’elle a laissé dans votre Bibliothèque, celles que vous n’avez pas ouvertes depuis des mois en premier. Plus les restes d’apps supprimées il y a des années.</p></li>
+      <li><p class="row-title">Jamais vos fichiers</p><p class="row-lead">Seulement les noms, les tailles et les dates.</p><p>Warashi n’ouvre jamais un document. L’Accès complet au disque est facultatif.</p></li>
+      <li><p class="row-title">Corbeille</p><p class="row-lead">Vidée. 4,8 Go récupérés.</p><p>Un petit signe quand la corbeille grossit, et le vrai chiffre quand vous la videz.</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="b-part" id="rest">
+<section class="part" id="rest" style="--c:var(--violet)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--indigo)">Se reposer</p>
+    <header class="part-head">
+      <p class="b-chip reveal">Se reposer</p>
       <h2 class="reveal d1">Et il veille sur vous.</h2>
       <p class="lead reveal d2">Des pauses douces pour vos yeux et votre dos, un écran plus calme quand il faut se concentrer, et un Mac qui reste éveillé exactement le temps qu’il faut.</p>
     </header>
-    <div class="bento">
-      <figure class="tile shot-tile span-8 rows-3 reveal">
+    <div class="split">
+      <figure class="shot reveal">
         <span class="themed"><img class="t-light" src="../assets/img/app/break-light.webp" alt="Une pause : l’écran se floute et vous invite à regarder au loin" width="2160" height="1400" loading="lazy"><img class="t-dark" src="../assets/img/app/break-dark.webp" alt="" width="2160" height="1400" loading="lazy"></span>
-        <figcaption><b>Regardez au loin. Redressez-vous. Puis continuez.</b> 20-20-20, Pomodoro ou votre propre rythme. Les pauses attendent la fin des appels, vos heures de travail et un mode Concentration.</figcaption>
       </figure>
-      <div class="tile span-4 tone-indigo reveal d1">
-        <p class="eyebrow">Rester éveillé</p>
-        <p class="b-big b-mid">Pour une heure, jusqu’à la fin du travail, ou capot fermé.</p>
-        <p>Pour un téléchargement, une compilation ou une présentation.</p>
-      </div>
-      <div class="tile span-4 reveal d2">
-        <p class="eyebrow">Les petits détails</p>
-        <ul class="b-list"><li>Débit Internet et disque</li><li>Qualité du Wi‑Fi</li><li>Un écran noir pour nettoyer</li><li>Masquer les icônes du bureau</li><li>Couper le micro</li><li>Tout éjecter</li></ul>
-      </div>
-      <figure class="tile shot-tile span-12 rows-3 b-wide reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/softfocus-light.webp" alt="Flou d’arrière-plan : la fenêtre où vous travaillez reste nette, le reste est doucement flouté" width="2160" height="1400" loading="lazy"><img class="t-dark" src="../assets/img/app/softfocus-dark.webp" alt="" width="2160" height="1400" loading="lazy"></span>
-        <figcaption><b>Flou d’arrière-plan.</b> Tout sauf la fenêtre où vous travaillez s’adoucit en flou. ⌃⌥⌘F, depuis n’importe quelle app. C’est macOS qui floute : Warashi ne voit jamais votre écran.</figcaption>
-      </figure>
+      <ul class="group reveal d1">
+        <li><p><b>Regardez au loin. Redressez-vous. Puis continuez.</b> 20-20-20, Pomodoro ou votre propre rythme. Les pauses attendent la fin des appels, vos heures de travail et un mode Concentration.</p></li>
+        <li><p class="row-title">Rester éveillé</p><p>Pour une heure, jusqu’à la fin du travail, ou capot fermé.</p><p>Pour un téléchargement, une compilation ou une présentation.</p></li>
+        <li><p class="row-title">Les petits détails</p><ul class="b-list"><li>Débit Internet et disque</li><li>Qualité du Wi‑Fi</li><li>Un écran noir pour nettoyer</li><li>Masquer les icônes du bureau</li><li>Couper le micro</li><li>Tout éjecter</li></ul></li>
+      </ul>
     </div>
+    <figure class="shot wide reveal">
+      <span class="themed"><img class="t-light" src="../assets/img/app/softfocus-light.webp" alt="Flou d’arrière-plan : la fenêtre où vous travaillez reste nette, le reste est doucement flouté" width="2160" height="1400" loading="lazy"><img class="t-dark" src="../assets/img/app/softfocus-dark.webp" alt="" width="2160" height="1400" loading="lazy"></span>
+      <figcaption><b>Flou d’arrière-plan.</b> Tout sauf la fenêtre où vous travaillez s’adoucit en flou. ⌃⌥⌘F, depuis n’importe quelle app. C’est macOS qui floute : Warashi ne voit jamais votre écran.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="b-part b-dev" id="developers">
+<section class="part" id="developers" style="--c:var(--ink)">
   <div class="wrap">
-    <header class="b-head">
-      <p class="b-chip reveal" style="--c:var(--ink)">Pour les développeurs</p>
+    <header class="part-head">
+      <p class="b-chip reveal">Pour les développeurs</p>
       <h2 class="reveal d1">Qu’y a-t-il sur ce port ? Combien coûte cet agent ?</h2>
       <p class="lead reveal d2">Claude Code, Codex et Cursor : ce que fait chacun, ce qu’il reste de votre limite, et un petit signe dans l’encoche quand l’un a besoin de vous. Serveurs de dev par projet, Docker, modèles d’IA locaux en mémoire, et les gigaoctets que vos outils laissent derrière eux.</p>
     </header>
-    <div class="bento">
-      <figure class="tile shot-tile span-7 rows-3 reveal">
-        <span class="themed"><img class="t-light" src="../assets/img/app/developer-light.webp" alt="Développeur : agents de code, ports, Docker et modèles d’IA locaux" width="2160" height="1572" loading="lazy"><img class="t-dark" src="../assets/img/app/developer-dark.webp" alt="" width="2160" height="1572" loading="lazy"></span>
+    <div class="split">
+      <figure class="shot reveal">
+        <span class="themed"><img class="t-light" src="../assets/img/app/developer-light.webp" alt="Développeur : agents de code, ports, Docker et modèles d’IA locaux" width="2160" height="1620" loading="lazy"><img class="t-dark" src="../assets/img/app/developer-dark.webp" alt="" width="2160" height="1620" loading="lazy"></span>
       </figure>
-      <div class="tile span-5 rows-3 tone-ink b-term reveal d1">
-        <p class="eyebrow">La commande warashi</p>
+      <div class="group term reveal d1">
+        <p class="group-title">La commande warashi</p>
         <pre><b>$ warashi explain 14:30</b>
 Memory ran short
 Swap rose from 1.2 GB to 8.6 GB.
@@ -340,16 +286,16 @@ Safari   CPU 26m 22s   <i>6.1 GB</i></pre>
   </div>
 </section>
 
-<section class="chapter b-light-weight" id="weight">
+<section class="chapter" id="weight">
   <div class="wrap">
-    <div class="bento">
-      <div class="tile span-4 reveal"><p class="b-big b-huge"><span data-count="0.2">0.2</span><small>%</small></p><p>d’un cœur en arrière-plan. Rien du tout pendant que vos écrans sont en veille.</p></div>
-      <div class="tile span-4 reveal d1"><p class="b-big b-huge"><span data-count="60">60</span><small>Mo</small></p><p>de mémoire, en général, fenêtre fermée. Natif en Swift, conçu pour Apple silicon.</p></div>
-      <div class="tile span-4 reveal d2"><p class="b-big b-huge">0<small> compte</small></p><p>Téléchargez, ouvrez, c’est tout. Votre historique ne quitte jamais votre Mac.</p></div>
-      <div class="tile span-12 b-private reveal">
-        <p class="eyebrow">Privé par conception</p>
-        <ul><li>Aucun compte, aucun cloud, aucune télémétrie sur vos apps ou vos fichiers.</li><li>Aucun enregistrement de l’écran, aucune frappe au clavier, aucun contenu de fichier, jamais.</li><li>Des statistiques d’utilisation anonymes seulement, présentées dans la visite de bienvenue. <a href="docs/privacy-and-data/">Ce qui est envoyé, exactement</a></li></ul>
-      </div>
+    <div class="stats reveal">
+      <div><p class="num"><span data-count="0.2">0.2</span><small>%</small></p><p>d’un cœur en arrière-plan. Rien du tout pendant que vos écrans sont en veille.</p></div>
+      <div><p class="num"><span data-count="60">60</span><small>Mo</small></p><p>de mémoire, en général, fenêtre fermée. Natif en Swift, conçu pour Apple silicon.</p></div>
+      <div><p class="num">0<small> compte</small></p><p>Téléchargez, ouvrez, c’est tout. Votre historique ne quitte jamais votre Mac.</p></div>
+    </div>
+    <div class="group private reveal">
+      <p class="group-title">Privé par conception</p>
+      <ul><li>Aucun compte, aucun cloud, aucune télémétrie sur vos apps ou vos fichiers.</li><li>Aucun enregistrement de l’écran, aucune frappe au clavier, aucun contenu de fichier, jamais.</li><li>Des statistiques d’utilisation anonymes seulement, présentées dans la visite de bienvenue. <a href="docs/privacy-and-data/">Ce qui est envoyé, exactement</a></li></ul>
     </div>
   </div>
 </section>
@@ -369,13 +315,13 @@ Safari   CPU 26m 22s   <i>6.1 GB</i></pre>
 <section class="chapter" id="faq">
   <div class="wrap">
     <div class="head"><h2 class="reveal">De bonnes questions.</h2></div>
-    <div class="bento b-faq">
-      <div class="tile span-6 reveal"><h3>Qu’est-ce qu’un warashi ?</h3><p>Dans le folklore japonais, un zashiki-warashi est un petit esprit de la maison. On dit que le foyer où il vit prospère. Le nôtre vit dans votre barre des menus et veille sur votre Mac.</p></div>
-      <div class="tile span-6 reveal d1"><h3>Sur quels Mac fonctionne-t-il ?</h3><p>Les Mac avec Apple silicon (M1 et ultérieurs) sous macOS 26 ou version ultérieure.</p></div>
-      <div class="tile span-6 reveal"><h3>Est-ce gratuit ?</h3><p>Gratuit pendant la bêta. Warashi 1.0 sera un achat unique, sans abonnement. Votre historique et vos réglages suivent.</p></div>
-      <div class="tile span-6 reveal d1"><h3>Puis-je garder AlDente ou CleanMyMac ?</h3><p>Vous le pouvez, mais deux gestionnaires de charge se disputeront la limite : n’en gardez qu’un. Warashi vous prévient quand il en voit un autre tourner.</p></div>
-      <div class="tile span-6 reveal"><h3>Ralentit-il mon Mac ?</h3><p>Non. Environ 0,2 % d’un cœur en arrière-plan et 60 Mo de mémoire, mesurés et affichés dans Réglages.</p></div>
-      <div class="tile span-6 reveal d1"><h3>En quoi est-il différent de Moniteur d’activité ?</h3><p>Le Moniteur d’activité montre cette seconde. Warashi se souvient de ce qui s’est passé pendant que vous ne regardiez pas, vous prévient quand cela compte, et veille sur la batterie, le disque et vous.</p></div>
+    <div class="group faq reveal">
+      <div><h3>Qu’est-ce qu’un warashi ?</h3><p>Dans le folklore japonais, un zashiki-warashi est un petit esprit de la maison. On dit que le foyer où il vit prospère. Le nôtre vit dans votre barre des menus et veille sur votre Mac.</p></div>
+      <div><h3>Sur quels Mac fonctionne-t-il ?</h3><p>Les Mac avec Apple silicon (M1 et ultérieurs) sous macOS 26 ou version ultérieure.</p></div>
+      <div><h3>Est-ce gratuit ?</h3><p>Gratuit pendant la bêta. Warashi 1.0 sera un achat unique, sans abonnement. Votre historique et vos réglages suivent.</p></div>
+      <div><h3>Puis-je garder AlDente ou CleanMyMac ?</h3><p>Vous le pouvez, mais deux gestionnaires de charge se disputeront la limite : n’en gardez qu’un. Warashi vous prévient quand il en voit un autre tourner.</p></div>
+      <div><h3>Ralentit-il mon Mac ?</h3><p>Non. Environ 0,2 % d’un cœur en arrière-plan et 60 Mo de mémoire, mesurés et affichés dans Réglages.</p></div>
+      <div><h3>En quoi est-il différent de Moniteur d’activité ?</h3><p>Le Moniteur d’activité montre cette seconde. Warashi se souvient de ce qui s’est passé pendant que vous ne regardiez pas, vous prévient quand cela compte, et veille sur la batterie, le disque et vous.</p></div>
     </div>
     <p class="reveal" style="margin-top:22px"><a class="link-arrow" href="faq/">Toutes les questions</a></p>
   </div>
@@ -399,7 +345,7 @@ Safari   CPU 26m 22s   <i>6.1 GB</i></pre>
 
 <section class="finale lacquer">
   <div class="wrap">
-    <img class="icon reveal" src="../assets/img/app-icon.png" alt="" width="120" height="120">
+    <img class="icon reveal" src="../assets/img/spirit-asleep.svg" alt="" width="120" height="120">
     <h2 class="reveal d1">Laissez un esprit discret<br>veiller sur votre Mac.</h2>
     <p class="lead reveal d2">Gratuit tant que Warashi est en bêta. Un petit téléchargement, aucun compte, et dès ce soir votre Mac a quelqu’un qui veille sur lui.</p>
     <div class="ctas reveal d3">
