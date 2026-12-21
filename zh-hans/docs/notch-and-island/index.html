@@ -64,23 +64,24 @@ posthog.register({ surface: "website" });
   <div class="doc">
     <details class="side" open><summary>帮助菜单</summary><nav aria-label="帮助"><h4>开始使用</h4><a href="../../docs/">帮助首页</a><a href="../../docs/install/">下载与安装</a><a href="../../docs/welcome-tour/">欢迎导览</a><a href="../../docs/first-day/">使用的第一天</a><h4>始终在场</h4><a href="../../docs/menu-bar/">菜单栏和菜单栏窗口</a><a href="../../docs/notch-and-island/" aria-current="page">刘海和小岛</a><a href="../../docs/customize/">自定</a><h4>窗口</h4><a href="../../docs/window/">导航指南</a><a href="../../docs/power-flow/">现在和电力流向</a><a href="../../docs/apps/">App</a><a href="../../docs/time-and-cost/">时间 × 消耗</a><a href="../../docs/developer/">开发者</a><a href="../../docs/coding-agents/">编程智能体</a><a href="../../docs/history/">历史记录</a><a href="../../docs/flight-log/">飞行日志</a><a href="../../docs/alerts/">警报</a><a href="../../docs/checkup/">体检</a><a href="../../docs/battery/">电池和充电上限</a><a href="../../docs/storage/">储存空间</a><a href="../../docs/upgrade-advisor/">升级顾问</a><a href="../../docs/tools/">工具</a><a href="../../docs/breaks/">休息</a><a href="../../docs/keep-awake/">保持唤醒</a><a href="../../docs/soft-focus/">背景模糊</a><a href="../../docs/speed-test/">网速测试</a><a href="../../docs/weekly-summary/">每周摘要</a><h4>设置与更多</h4><a href="../../docs/settings/">设置</a><a href="../../docs/system-processes/">系统辅助程序</a><a href="../../docs/updates/">更新</a><a href="../../docs/command-line-and-ai/">命令行和 AI App</a><a href="../../docs/beta/">Beta 测试和许可证</a><a href="../../docs/privacy-and-data/">隐私和你的数据</a><a href="../../docs/troubleshooting/">疑难解答</a><h4>指南</h4><a href="../../guides/keep-mac-awake-lid-closed/">让 Mac 在合盖时保持唤醒</a><a href="../../guides/limit-macbook-charging-80-percent/">让 MacBook 在 80% 停止充电</a><a href="../../guides/uninstall-apps-on-mac-completely/">在 Mac 上彻底卸载 App</a><a href="../../guides/why-is-my-mac-slow/">Mac 为什么变慢</a><a href="../../guides/how-much-ram-do-i-need/">Mac 内存多大够用</a><a href="../../guides/whats-draining-my-macbook-battery/">是什么在消耗 MacBook 的电量</a><a href="../../guides/whats-taking-up-space-on-my-mac/">Mac 的储存空间被什么占用了</a><a href="../../guides/test-internet-speed-on-mac/">在 Mac 上测试网速</a></nav></details>
     <article class="prose">
-<p>Warashi 的刘海只显示此刻正在进行的事。没有事情时，刘海就只是刘海。当智能体在工作、休息即将到来、保持唤醒已开启、电池正充电到你设定的上限、网速测试正在运行或背景模糊已开启时，其中最重要的一项会显示在<b>刘海左侧</b>，下一项显示在<b>刘海右侧</b>，各自带有在“工具”中设定的符号和颜色。右侧那一项上的小数字表示还有多少项。</p>
-<p>在没有刘海的显示器上（例如外接显示器），一个黑色的<b>小岛</b>会在刘海原本所在的位置起同样的作用。没有事情进行时，它会退到一旁。</p>
+<p>Warashi 的刘海只显示此刻正在进行的事。没有事情时，刘海就只是刘海。当智能体在工作、休息即将到来、保持唤醒已开启、电池正充电到你设定的上限、网速测试正在运行或背景模糊已开启时，其中最重要的一项会显示在<b>刘海左侧</b>，下一项显示在<b>刘海右侧</b>，各自带有在“工具”中设定的符号和颜色。刘海旁只显示符号，因此刘海始终小巧，绝不会遮住菜单栏；指向它即可查看其余内容。</p>
+<p>在没有刘海的显示器上（例如外接显示器），一个黑色的<b>小岛</b>会在刘海原本所在的位置起同样的作用，每个符号旁还有空间显示一个词或数字，右侧那个上的小数字表示还有多少项。没有事情进行时，它会退到一旁。</p>
 <h2>有事需要你处理时</h2>
-<p>开启刘海或小岛后，Warashi 会从那里告诉你消息，而不是在屏幕角落弹出通知。刘海会自动展开，用简单的话说明发生了什么，边缘以该通知的颜色亮起，几秒钟后收起。之后，这条通知会以符号的形式等在<b>刘海旁</b>，排在所有其他内容之前，直到你处理它、关闭它，或者它不再成立。</p>
+<p>开启刘海或小岛后，Warashi 会从那里告诉你消息，而不是在屏幕角落弹出通知。刘海会自动展开，用简单的话说明发生了什么，边缘以该通知的颜色亮起，几秒钟后收起。智能体的通知不会打开它，而是轻轻一跳出现在刘海旁。之后，这条通知会以符号的形式等在<b>刘海旁</b>，排在所有其他内容之前，直到你处理它、关闭它，或者它不再成立。</p>
 <div class="table"><table><tr><th>通知</th><th>你可以在刘海中做什么</th></tr>
 <tr><td>提醒，例如<b>你的 Mac 温度偏高</b>或<b>Chrome 占用了大量 CPU</b></td><td><b>了解更多</b>会打开解释它的页面；占用大量 CPU 或内存的 App 可以当场退出，卡住的编译器也可以当场停止</td></tr>
 <tr><td>你的 Mac 内存不足</td><td>值得退出的 App，从大到小排列，每个都带有<b>退出</b>，另有<b>全部退出</b></td></tr>
 <tr><td>废纸篓越来越大</td><td><b>清倒废纸篓…</b>，会先清楚地问你一次</td></tr>
-<tr><td>智能体已完成或需要你</td><td>点按即可在 Claude 中打开该会话，或打开它所运行的 App。在你回到该 App 之前，刘海会一直展开</td></tr>
+<tr><td>智能体已完成或需要你</td><td>点按即可在 Claude 中打开该会话，或打开它所运行的 App。它会在刘海旁等待，直到你回到那里</td></tr>
 <tr><td>接近限额的智能体</td><td>何时重置</td></tr></table></div>
 <p>每条通知都有一个小小的<b>×</b>，可将其关闭。没有刘海或小岛时，提醒会以通知的形式送达，内存卡片和废纸篓卡片则像以前一样从 Warashi 的菜单栏项目下方弹出。</p>
 <h2>可以显示的内容</h2>
 <p>最重要的排在最前面，紧跟在通知之后：</p>
-<div class="table"><table><tr><th>时刻</th><th>刘海旁</th><th>在展开的刘海中</th></tr>
+<div class="table"><table><tr><th>时刻</th><th>在小岛上</th><th>在展开的刘海中</th></tr>
 <tr><td>需要你处理的智能体</td><td>举起的手</td><td>项目、它的限额以及<b>打开</b>（前往它的 App）</td></tr>
 <tr><td>网速测试</td><td>实时速度</td><td><b>停止</b></td></tr>
 <tr><td>未来五分钟内的休息</td><td>剩余分钟数</td><td><b>跳过</b>、<b>+5 分钟</b>或<b>现在</b></td></tr>
+<tr><td>Mac 正全力运转</td><td>一个仪表</td><td>让它忙碌的应用</td></tr>
 <tr><td>工作中的智能体</td><td>持续多久</td><td>项目、它的限额以及<b>打开</b></td></tr>
 <tr><td>智能体的限额达到 80% 或以上</td><td>百分比</td><td>何时重置</td></tr>
 <tr><td>保持唤醒</td><td>剩余时间，或开启或自动</td><td>开启的原因、<b>增加 1 小时</b>和<b>停止</b></td></tr>
